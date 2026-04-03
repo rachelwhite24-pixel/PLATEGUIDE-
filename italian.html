@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Italian Bistro | PlateGuide</title>
+    <meta name="description" content="Explore top-rated dishes at Italian Bistro with ratings, filters, and dish reviews on PlateGuide.">
+    <meta name="keywords" content="Italian restaurant menu, pizza reviews, pasta ratings, risotto">
+    <meta name="author" content="Your Name">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">PlateGuide</a>
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="menu-header">
+        <img src="img1.jpg" alt="Italian Bistro featured dish" class="page-hero-image">
+        <h1>Italian Bistro</h1>
+        <p>
+            Warm flavours, classic favourites, and standout comfort dishes. Browse the most loved items before you order.
+        </p>
+    </section>
+
+    <div class="filters">
+        <button onclick="filterMenu('all', this)" class="active-filter">All</button>
+        <button onclick="filterMenu('veg', this)">Vegetarian</button>
+        <button onclick="filterMenu('spicy', this)">Spicy</button>
+        <button onclick="highlightTopDish()">Highlight Top Dish</button>
+    </div>
+
+    <section class="menu-list">
+        <article class="menu-item" data-category="veg" data-rating="4.8">
+            <h3>Margherita Pizza</h3>
+            <p>Classic tomato sauce, mozzarella, basil, and a crisp stone-baked base.</p>
+            <p><strong>Rating:</strong> 4.8/5</p>
+        </article>
+
+        <article class="menu-item" data-category="spicy" data-rating="4.6">
+            <h3>Arrabbiata Pasta</h3>
+            <p>Rich tomato sauce with garlic, chili, and a warming spicy finish.</p>
+            <p><strong>Rating:</strong> 4.6/5</p>
+        </article>
+
+        <article class="menu-item" data-category="veg" data-rating="4.9">
+            <h3>Truffle Risotto</h3>
+            <p>Creamy risotto with parmesan, truffle oil, and deep earthy flavour.</p>
+            <p><strong>Rating:</strong> 4.9/5</p>
+        </article>
+    </section>
+
+    <section class="review-section">
+        <h3>Rate a Dish</h3>
+
+        <form class="review-form-box">
+            <label for="username">Your Name</label>
+            <input type="text" id="username" name="username">
+
+            <label for="dish">Choose a Dish</label>
+            <select id="dish" name="dish">
+                <option value="Margherita Pizza">Margherita Pizza</option>
+                <option value="Arrabbiata Pasta">Arrabbiata Pasta</option>
+                <option value="Truffle Risotto">Truffle Risotto</option>
+            </select>
+
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating">
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Average</option>
+                <option value="1">1 - Poor</option>
+            </select>
+
+            <label for="comment">Comment</label>
+            <textarea id="comment" name="comment" rows="5"></textarea>
+
+            <button type="button" onclick="submitReview()">Submit Review</button>
+        </form>
+    </section>
+
+    <section class="review-output-section">
+        <h3>Latest Reviews</h3>
+        <div id="review-output" class="review-output-box">
+            <p>No review submitted yet.</p>
+        </div>
+    </section>
+
+    <section class="api-section">
+        <h3>Dish Inspiration</h3>
+        <p>Try a random dish idea for inspiration.</p>
+
+        <button class="primary-btn" onclick="loadDish()">Get Dish Inspiration</button>
+
+        <div id="api-output" class="api-output-box">
+            <p>No dish loaded yet.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 PlateGuide. Built for food lovers.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

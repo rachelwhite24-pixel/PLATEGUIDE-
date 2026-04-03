@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlateGuide | Discover the Best Dishes</title>
+    <meta name="description" content="Discover top-rated dishes before you order. Browse menus, filter dishes, read reviews, and find the best food at every restaurant.">
+    <meta name="keywords" content="restaurant reviews, dish ratings, menu guide, food finder, PlateGuide">
+    <meta name="author" content="Your Name">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">PlateGuide</a>
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-badge">Discover dishes people actually love</div>
+        <h1>Find the best thing to order before you sit down</h1>
+        <p>
+            Explore menus, compare top-rated dishes, and make smarter food choices with PlateGuide.
+        </p>
+
+        <div class="hero-actions">
+            <button class="primary-btn" onclick="scrollToRestaurants()">Browse Restaurants</button>
+            <button class="secondary-btn" onclick="showMessage()">Why PlateGuide?</button>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="restaurant-search"
+                placeholder="Search restaurants..."
+                onkeyup="filterRestaurants()"
+            >
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-card">
+                <h3>3</h3>
+                <p>Featured restaurants</p>
+            </div>
+            <div class="stat-card">
+                <h3>9</h3>
+                <p>Popular dishes</p>
+            </div>
+            <div class="stat-card">
+                <h3>Menu-first</h3>
+                <p>Dish-level discovery</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="intro-box">
+        <h2>About PlateGuide</h2>
+        <p>
+            PlateGuide helps people decide what to order by focusing on dish-level reviews instead of only general restaurant ratings.
+            That means better choices, less guesswork, and more confidence before you place your order.
+        </p>
+        <p id="message-box" class="message-box">
+            Click “Why PlateGuide?” above to see the site in action.
+        </p>
+    </section>
+
+    <section class="category-strip">
+        <h2>Browse by mood</h2>
+        <div class="tag-row">
+            <span class="tag">Italian</span>
+            <span class="tag">Sushi</span>
+            <span class="tag">Burgers</span>
+            <span class="tag">Vegetarian</span>
+            <span class="tag">Spicy</span>
+            <span class="tag">Top Rated</span>
+        </div>
+    </section>
+
+    <section class="restaurant-section" id="restaurants">
+        <div class="section-heading">
+            <h2>Featured Restaurants</h2>
+            <p>Tap a card to explore the menu and top dishes.</p>
+        </div>
+
+        <div class="restaurant-grid" id="restaurant-grid">
+            <article class="restaurant-card clickable-card" onclick="viewMenu('italian')">
+                <img src="img1.jpg" alt="Italian dish" class="restaurant-image">
+                <div class="card-top">
+                    <span class="restaurant-type">Italian</span>
+                    <span class="rating-badge">★ 4.8</span>
+                </div>
+                <h3>Italian Bistro</h3>
+                <p>Modern Italian dining with comforting classics and standout favourites.</p>
+                <ul class="mini-list">
+                    <li>Margherita Pizza</li>
+                    <li>Arrabbiata Pasta</li>
+                    <li>Truffle Risotto</li>
+                </ul>
+                <span class="card-link">View Menu →</span>
+            </article>
+
+            <article class="restaurant-card clickable-card" onclick="viewMenu('sushi')">
+                <img src="img2.jpg" alt="Sushi dish" class="restaurant-image">
+                <div class="card-top">
+                    <span class="restaurant-type">Japanese</span>
+                    <span class="rating-badge">★ 4.8</span>
+                </div>
+                <h3>Sushi House</h3>
+                <p>Fresh sushi, classic favourites, and clean flavours with premium ingredients.</p>
+                <ul class="mini-list">
+                    <li>Avocado Roll</li>
+                    <li>Spicy Tuna Roll</li>
+                    <li>Salmon Nigiri</li>
+                </ul>
+                <span class="card-link">View Menu →</span>
+            </article>
+
+            <article class="restaurant-card clickable-card" onclick="viewMenu('burger')">
+                <img src="img3.jpg" alt="Burger dish" class="restaurant-image">
+                <div class="card-top">
+                    <span class="restaurant-type">Burgers</span>
+                    <span class="rating-badge">★ 4.7</span>
+                </div>
+                <h3>Burger Spot</h3>
+                <p>Bold flavours, juicy burgers, and crowd-pleasing comfort food done right.</p>
+                <ul class="mini-list">
+                    <li>Classic Cheeseburger</li>
+                    <li>Spicy Chicken Burger</li>
+                    <li>Veggie Burger</li>
+                </ul>
+                <span class="card-link">View Menu →</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="section-heading">
+            <h2>Dish Highlights</h2>
+            <p>Click an image to view it larger.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <img src="img1.jpg" alt="Italian dish highlight" onclick="openImage(this)">
+            <img src="img2.jpg" alt="Sushi dish highlight" onclick="openImage(this)">
+            <img src="img3.jpg" alt="Burger dish highlight" onclick="openImage(this)">
+            <img src="img4.jpg" alt="Fine dining dish highlight" onclick="openImage(this)">
+        </div>
+    </section>
+
+    <div id="image-popup" class="image-popup" onclick="closeImage()">
+        <img id="popup-img" alt="Expanded dish image">
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 PlateGuide. Built for food lovers.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
